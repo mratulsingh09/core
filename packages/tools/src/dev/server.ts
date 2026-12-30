@@ -105,10 +105,10 @@ export async function startDev(
           const target = await readlink(p).catch(() => '')
           const st = await stat(p).catch(() => undefined)
           media.push(
-            `${d}/${n} link:${target} ${st ? `${st.size} ${st.mtimeMs}` : 'broken'}`,
+            `${d}/${n} link:${target} ${st ? `${st.size} ${st.mtimeMs} ${st.ino} ${st.ctimeMs}` : 'broken'}`,
           )
         } else {
-          media.push(`${d}/${n} ${ls.size} ${ls.mtimeMs}`)
+          media.push(`${d}/${n} ${ls.size} ${ls.mtimeMs} ${ls.ino} ${ls.ctimeMs}`)
         }
       }
     const pkgs = [...packagesOf(project.registry).values()]
